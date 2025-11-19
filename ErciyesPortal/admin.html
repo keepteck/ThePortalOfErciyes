@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Giriş</title>
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <!-- Arka Plan Video -->
+    <video autoplay loop muted playsinline id="bg-video">
+        <source src="video.mp4" type="video/mp4">
+    </video>
+
+    <div class="container">
+
+        <img src="logo.png" class="logo" alt="Logo">
+
+        <h2>Admin Giriş</h2>
+
+        <input type="text" id="adminUser" placeholder="Admin Kullanıcı Adı">
+        <input type="password" id="adminPass" placeholder="Şifre">
+        <input type="text" id="adminCode" placeholder="Admin Code">
+
+        <button class="login-btn" onclick="adminLogin()">Giriş Yap</button>
+
+        <p class="switch">Admin Değil Misin? <a href="index.html">Kullanıcı Olarak Giriş Yap</a></p>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

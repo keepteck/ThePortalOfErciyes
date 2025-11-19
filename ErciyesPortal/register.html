@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kayıt Ol</title>
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <video autoplay loop muted playsinline id="bg-video">
+        <source src="video.mp4" type="video/mp4">
+    </video>
+
+    <div class="container">
+
+        <img src="logo.png" class="logo" alt="Logo">
+
+        <h2>Kayıt Ol</h2>
+
+        <input type="text" id="regMail" placeholder="Gmail veya Telefon">
+        <input type="text" id="regUser" placeholder="Kullanıcı Adı">
+
+        <select id="regClass">
+            <option value="">Sınıf Seç</option>
+            <option>9. Sınıf</option>
+            <option>10. Sınıf</option>
+            <option>11. Sınıf</option>
+            <option>12. Sınıf</option>
+        </select>
+
+        <select id="regSection">
+            <option value="">Şube Seç</option>
+            <option>A</option><option>B</option><option>C</option>
+            <option>D</option><option>E</option><option>F</option>
+        </select>
+
+        <input type="password" id="regPass" placeholder="Şifre">
+
+        <button class="login-btn" onclick="register()">Kayıt Ol</button>
+
+        <p class="switch">Zaten Bir Hesabın Var Mı? <a href="index.html">Hemen Giriş Yap</a></p>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

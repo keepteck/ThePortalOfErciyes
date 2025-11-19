@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forum</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="panel-page">
+
+    <!-- Arka plan video -->
+    <video autoplay loop muted playsinline id="bg-video">
+        <source src="video.mp4" type="video/mp4">
+    </video>
+
+    <!-- Üst bar -->
+    <div class="portal-topbar">
+        <img src="logo.png" class="portal-topbar-logo" alt="Logo">
+        <img src="default_profile.png" id="panelProfilePic" class="portal-topbar-profile" alt="Profil">
+    </div>
+
+    <!-- Panel gövdesi -->
+    <div class="portal-panel-shell">
+
+        <!-- Sol menü -->
+        <aside class="portal-sidebar">
+            <h3 class="portal-sidebar-title">Kanallar</h3>
+            <button class="portal-sidebar-btn active" onclick="openForum()">Forum</button>
+            <button class="portal-sidebar-btn" onclick="openClassForum()">Sınıf Forumu</button>
+            <button class="portal-sidebar-btn" onclick="openAnnouncements()">Duyurular</button>
+            <button class="portal-sidebar-btn" onclick="openClassAnnouncements()">Sınıf Duyuruları</button>
+        </aside>
+
+        <!-- Sağ içerik -->
+        <main class="portal-main">
+            <div class="portal-main-header">
+                <h2 class="portal-main-title">Forum</h2>
+                <span class="portal-main-sub">Bu kanalda herkes mesaj yazabilir ve görebilir.</span>
+            </div>
+
+            <div id="panel-messages" class="portal-messages">
+                <!-- Mesaj kartları JS ile gelecek -->
+            </div>
+
+            <div class="portal-input-area">
+                <textarea id="forumText" rows="2" placeholder="Mesaj yaz..."></textarea>
+                <button onclick="sendForumMessage()">Gönder</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            initPanelStorage();
+            setPanelProfilePic();
+            loadForumMessages();
+        });
+    </script>
+</body>
+</html>

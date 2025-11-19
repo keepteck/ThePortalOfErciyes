@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Ayarları</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="profile-page">
+
+    <!-- Arka plan video -->
+    <video autoplay loop muted playsinline id="bg-video">
+        <source src="video.mp4" type="video/mp4">
+    </video>
+
+    <!-- Üst bar: logo + (istersen) ana sayfaya dönmek için -->
+    <div class="portal-topbar">
+    <img src="logo.png" class="portal-topbar-logo" alt="Logo" onclick="goHome()" style="cursor:pointer">
+</div>
+        <!-- İstersen buraya da profil fotoğrafını koyabilirsin ama şu an gerek yok -->
+    </div>
+
+    <div class="profile-wrapper">
+        <div class="profile-card">
+            
+            <h2>Profil Ayarları</h2>
+
+            <!-- Büyük profil fotoğrafı -->
+            <img id="profilePreview" class="profile-avatar-large" src="default_profile.png" alt="Profil Fotoğrafı">
+
+            <!-- Fotoğraf değiştirme -->
+            <label for="profileImageInput" class="profile-image-button">
+                Profil Fotoğrafını Değiştir
+            </label>
+            <input type="file" id="profileImageInput" accept="image/*" style="display:none" onchange="handleProfileImageChange(this)">
+
+            <!-- Kullanıcı adı -->
+            <div class="profile-field">
+                <label for="profileUsername">Kullanıcı Adı</label>
+                <input type="text" id="profileUsername" placeholder="Kullanıcı adın">
+            </div>
+
+            <!-- Butonlar -->
+            <div class="profile-buttons">
+                <button class="btn-save" onclick="saveProfileSettings()">Kaydet</button>
+                <button class="btn-logout" onclick="logout()">Hesaptan Çıkış Yap</button>
+                <button class="btn-delete" onclick="closeAccount()">Hesabı Kapat</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            initPanelStorage();
+            initProfilePage();
+        });
+    </script>
+</body>
+</html>
